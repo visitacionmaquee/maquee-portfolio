@@ -1,18 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  Download,
-  Mail,
-  Activity,
-  Cpu,
-  Database,
-  Container,
-  CheckCircle2,
-} from "lucide-react";
+import { ArrowRight, Download, Code2 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/constants";
 import { VisitCounter } from "@/components/shared/VisitCounter";
 
@@ -51,143 +43,113 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-grid-pattern">
-      {/* Ambient radial gradient glow */}
+      {/* Ambient dark-mode glow behind portrait */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-blue-600/20 via-cyan-500/15 to-transparent blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-12 h-[420px] w-[620px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-blue-600/25 via-cyan-500/20 to-indigo-500/10 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Left column */}
+      <div className="relative mx-auto max-w-6xl px-4 pb-0 pt-10 sm:px-6 sm:pt-16">
+        {/* Top centered live telemetry pill */}
+        <div className="mb-8 flex justify-center">
+          <VisitCounter page="/" />
+        </div>
+
+        {/* 3-Column Editorial Hero matching reference layout */}
+        <div className="grid items-end gap-8 lg:grid-cols-12">
+          {/* Left: Bold Display Name + Intro + CTA */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="pb-6 text-center lg:col-span-4 lg:pb-16 lg:text-left"
           >
-            <div className="mb-6 flex flex-wrap items-center gap-3">
-              <VisitCounter page="/" />
-            </div>
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-xs font-medium text-primary">
-              <Cpu className="h-3.5 w-3.5" />
-              Available for Systems, Cloud & Full-Stack Roles
-            </div>
-
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-primary">
+              I AM
+            </p>
+            <h1 className="mt-1 text-4xl font-black uppercase tracking-tight text-foreground sm:text-5xl">
               {SITE_CONFIG.name}
             </h1>
 
-            <div className="mt-4 flex min-h-[2rem] items-center font-mono text-base font-medium text-primary sm:text-lg">
-              <span className="mr-2 text-accent">&gt;</span>
-              <span>{typedText}</span>
-              <span
-                aria-hidden="true"
-                className="ml-0.5 inline-block h-5 w-0.5 animate-pulse bg-primary"
-              />
-            </div>
-
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-4 text-sm leading-relaxed text-muted">
               {SITE_CONFIG.tagline}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <Link
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-glow transition hover:opacity-95"
               >
                 View My Work
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
-
               <a
                 href={SITE_CONFIG.resumePath}
                 download="Engr-Maquee-Visitacion-Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface-elevated px-5 py-3 text-sm font-semibold text-foreground transition hover:border-primary/50 hover:bg-surface"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-4 py-2.5 text-xs font-semibold text-foreground transition hover:border-primary/50"
               >
-                <Download className="h-4 w-4 text-primary" />
+                <Download className="h-3.5 w-3.5 text-primary" />
                 Download Resume
               </a>
-
-              <Link
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-transparent px-4 py-3 text-sm font-semibold text-muted transition hover:text-foreground"
-              >
-                <Mail className="h-4 w-4" />
-                Contact Me
-              </Link>
             </div>
           </motion.div>
 
-          {/* Right column: Telemetry / Engineering Profile Console */}
+          {/* Center: Portrait Photo with soft dark vignette */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto flex justify-center lg:col-span-4"
           >
-            <div className="rounded-2xl border border-border bg-surface-elevated/90 p-5 shadow-xl backdrop-blur-md">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
-                  <span className="ml-2 font-mono text-xs text-muted">
-                    telemetry://visitacion.node
-                  </span>
-                </div>
-                <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-500">
-                  ONLINE
-                </span>
-              </div>
+            <div className="relative h-[360px] w-[280px] overflow-hidden rounded-t-[2.25rem] border border-b-0 border-border/80 bg-surface-elevated shadow-2xl sm:h-[420px] sm:w-[320px]">
+              <Image
+                src="/images/profile.jpg"
+                alt={SITE_CONFIG.name}
+                fill
+                priority
+                sizes="(max-width: 640px) 280px, 320px"
+                className="object-cover object-top"
+              />
+              {/* Bottom fade into dark canvas */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/70 to-transparent"
+              />
+            </div>
+          </motion.div>
 
-              <div className="mt-4 space-y-3 font-mono text-xs">
-                <div className="flex items-center justify-between rounded-xl border border-border/70 bg-surface p-3">
-                  <span className="flex items-center gap-2 text-muted">
-                    <Activity className="h-4 w-4 text-cyan-500" />
-                    Observability Stack
-                  </span>
-                  <span className="font-semibold text-foreground">Prometheus · Grafana</span>
-                </div>
+          {/* Right: Bold Role Statement + Live Stack */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="pb-10 text-center lg:col-span-4 lg:pb-16 lg:text-right"
+          >
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
+              <Code2 className="h-4 w-4" />
+              <span>Systems &amp; Cloud</span>
+            </div>
 
-                <div className="flex items-center justify-between rounded-xl border border-border/70 bg-surface p-3">
-                  <span className="flex items-center gap-2 text-muted">
-                    <Database className="h-4 w-4 text-blue-500" />
-                    Core Backend & Data
-                  </span>
-                  <span className="font-semibold text-foreground">Python · Node · PostgreSQL</span>
-                </div>
+            <p className="mt-2 text-3xl font-black uppercase leading-tight tracking-tight text-foreground sm:text-4xl">
+              A FULL-STACK
+              <span className="block bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                &amp; CLOUD ENGINEER
+              </span>
+            </p>
 
-                <div className="flex items-center justify-between rounded-xl border border-border/70 bg-surface p-3">
-                  <span className="flex items-center gap-2 text-muted">
-                    <Container className="h-4 w-4 text-indigo-400" />
-                    Cloud & Containers
-                  </span>
-                  <span className="font-semibold text-foreground">Docker · Oracle Cloud</span>
-                </div>
+            <div className="mt-4 flex min-h-[1.75rem] items-center justify-center font-mono text-xs font-medium text-primary lg:justify-end">
+              <span className="mr-1.5 text-accent">&gt;</span>
+              <span>{typedText}</span>
+              <span
+                aria-hidden="true"
+                className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-primary"
+              />
+            </div>
 
-                <div className="flex items-center justify-between rounded-xl border border-border/70 bg-surface p-3">
-                  <span className="flex items-center gap-2 text-muted">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                    QA & Verification
-                  </span>
-                  <span className="font-semibold text-foreground">Postman · Selenium · SQL</span>
-                </div>
-              </div>
-
-              <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-border pt-4">
-                <div className="rounded-xl bg-surface p-3">
-                  <p className="text-[11px] text-muted">Education</p>
-                  <p className="mt-0.5 text-sm font-bold text-foreground">BS Computer Eng.</p>
-                  <p className="text-[11px] text-primary">Bulacan State Univ.</p>
-                </div>
-                <div className="rounded-xl bg-surface p-3">
-                  <p className="text-[11px] text-muted">Credentials</p>
-                  <p className="mt-0.5 text-sm font-bold text-foreground">5 Huawei Certs</p>
-                  <p className="text-[11px] text-cyan-500">Cloud & AI Certified</p>
-                </div>
-              </div>
+            <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-border bg-surface-elevated/80 px-3.5 py-2 font-mono text-[11px] text-muted backdrop-blur-sm lg:justify-end">
+              <span>Prometheus · Grafana</span>
+              <span className="text-border">|</span>
+              <span>FastAPI · Next.js · Docker</span>
             </div>
           </motion.div>
         </div>

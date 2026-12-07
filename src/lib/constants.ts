@@ -20,7 +20,7 @@ export const SITE_CONFIG = {
   ],
   stats: [
     { label: "Huawei Certifications", value: "5+" },
-    { label: "Flagship Engineering Systems", value: "2+" },
+    { label: "Flagship Engineering Systems", value: "3+" },
     { label: "Degree", value: "BSCpE" },
     { label: "Target Uptime", value: "99.9%" },
   ],

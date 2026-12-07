@@ -3,17 +3,17 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Terminal, Shield } from "lucide-react";
+import { Menu, X, Shield } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { SITE_CONFIG } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/#about", label: "About" },
-  { href: "/#skills", label: "Skills" },
+  { href: "/", label: "Home" },
   { href: "/#projects", label: "Projects" },
+  { href: "/#about", label: "About Me" },
+  { href: "/#skills", label: "Skills" },
   { href: "/#experience", label: "Experience" },
-  { href: "/#certifications", label: "Certifications" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -34,7 +34,7 @@ export function Navbar() {
         "sticky top-0 z-50 w-full transition-all duration-300",
         scrolled
           ? "border-b border-border/80 bg-background/85 backdrop-blur-md shadow-sm"
-          : "border-b border-transparent bg-background/60 backdrop-blur-sm"
+          : "border-b border-transparent bg-background/65 backdrop-blur-sm"
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -42,8 +42,8 @@ export function Navbar() {
           href="/"
           className="group flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-sm transition group-hover:scale-105">
-            <Terminal className="h-4 w-4" />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 font-mono text-sm font-black tracking-tighter text-white shadow-sm transition group-hover:scale-105">
+            {SITE_CONFIG.initials}
           </span>
           <div className="flex flex-col leading-none whitespace-nowrap">
             <span className="font-bold">{SITE_CONFIG.shortName}</span>
@@ -65,9 +65,15 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <Link
+            href="/#contact"
+            className="hidden rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-1.5 text-xs font-semibold text-white shadow-glow transition hover:opacity-90 sm:inline-flex"
+          >
+            Hire Me
+          </Link>
+          <Link
             href="/admin"
             className={cn(
-              "hidden items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition sm:inline-flex",
+              "hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition sm:inline-flex",
               pathname?.startsWith("/admin")
                 ? "border-primary bg-primary/10 text-primary"
                 : "border-border bg-surface-elevated text-muted hover:border-primary/40 hover:text-foreground"
@@ -108,7 +114,7 @@ export function Navbar() {
               className="mt-1 flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm font-medium text-foreground"
             >
               <Shield className="h-4 w-4 text-primary" />
-              SaaS Admin Dashboard
+              SaaS Admin Console
             </Link>
           </nav>
         </div>

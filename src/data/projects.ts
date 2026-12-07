@@ -2,6 +2,72 @@ import { ProjectCaseStudy } from "@/types";
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
+    slug: "jobradar-ai",
+    title: "JobRadar AI",
+    subtitle: "Multi-Tenant Career Intelligence & Job Automation SaaS",
+    role: "Full-Stack & Cloud Developer",
+    period: "2026",
+    summary:
+      "Multi-tenant FastAPI and PostgreSQL career intelligence SaaS with distributed Celery/Redis scraping queues, real-time Telegram alerts, Kanban pipeline tracking, and Prometheus/Grafana observability.",
+    problem:
+      "Job seekers and engineering candidates struggle to track fragmented postings across multiple job boards, quantify resume-to-role skill gaps, and manage application stages without manual spreadsheets.",
+    solution:
+      "Engineered a multi-tenant RESTful API with FastAPI, SQLAlchemy ORM, and PostgreSQL, decoupling multi-board scraping into Celery + Redis background workers with live Telegram bot notifications, an interactive drag-and-drop Kanban dashboard, and a calibrated resume-matching scorer—all containerized behind a hardened Nginx reverse proxy with Prometheus/Grafana monitoring.",
+    impact: [
+      "Decoupled multi-board scraping into distributed Celery & Redis queues with real-time Telegram bot integration.",
+      "Delivered an interactive Kanban pipeline dashboard with drag-and-drop stage tracking, async task polling, skill-gap detection, and tailored recruiter outreach generation.",
+      "Hardened Docker Compose deployment behind Nginx (rate limiting, Let's Encrypt SSL) with Prometheus/Grafana telemetry and a 24-test Pytest CI/CD pipeline via GitHub Actions.",
+    ],
+    highlights: [
+      "Engineered a multi-tenant RESTful API using FastAPI, SQLAlchemy ORM, and PostgreSQL, decoupling multi-board web scraping into distributed Celery and Redis background task queues with real-time Telegram bot integration.",
+      "Built an interactive Kanban pipeline web dashboard featuring drag-and-drop stage tracking, live async task polling, and a calibrated resume-matching scorer with skill-gap detection and tailored recruiter outreach generation.",
+      "Containerized the full stack with Docker Compose behind a hardened Nginx reverse proxy (rate limiting, Let's Encrypt SSL), instrumented Prometheus/Grafana telemetry dashboards, and automated a 24-test Pytest CI/CD pipeline via GitHub Actions.",
+    ],
+    techStack: [
+      "Python",
+      "FastAPI",
+      "Celery",
+      "Redis",
+      "PostgreSQL",
+      "Docker",
+      "Nginx",
+      "Prometheus",
+      "Grafana",
+      "Pytest",
+      "GitHub Actions",
+    ],
+    metrics: [
+      { label: "Architecture", value: "Multi-Tenant" },
+      { label: "Async Queue", value: "Celery + Redis" },
+      { label: "CI Suite", value: "24 Pytest" },
+    ],
+    architecture: {
+      steps: [
+        {
+          layer: "Edge & Security",
+          title: "Hardened Nginx Reverse Proxy",
+          detail: "Enforces rate limiting, Let's Encrypt SSL termination, and clean routing.",
+        },
+        {
+          layer: "API & Auth",
+          title: "FastAPI + SQLAlchemy + PostgreSQL",
+          detail: "Multi-tenant RESTful API managing users, Kanban stages, and calibrated resume match scores.",
+        },
+        {
+          layer: "Async Workers",
+          title: "Celery + Redis + Telegram Bot",
+          detail: "Distributed background queues for multi-board scraping, skill-gap detection, and instant alerts.",
+        },
+        {
+          layer: "Observability & CI",
+          title: "Prometheus, Grafana & GitHub Actions",
+          detail: "Live container/API telemetry dashboards backed by an automated 24-test Pytest pipeline.",
+        },
+      ],
+    },
+    featured: true,
+  },
+  {
     slug: "velocity-engine",
     title: "Velocity Engine",
     subtitle: "Hardware Telemetry & Observability Platform",

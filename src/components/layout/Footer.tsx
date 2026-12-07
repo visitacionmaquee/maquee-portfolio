@@ -22,98 +22,89 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border bg-surface/60">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-8 md:grid-cols-3">
-          <div>
-            <p className="text-base font-bold text-foreground">{SITE_CONFIG.name}</p>
-            <p className="mt-2 text-sm text-muted leading-relaxed">
-              Computer Engineer focused on hardware telemetry, observability platforms, cloud
-              deployments, and reliable software QA.
-            </p>
-            <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted">
-              <MapPin className="h-3.5 w-3.5 text-primary" />
-              {SITE_CONFIG.location}
-            </p>
+    <footer className="border-t border-border bg-surface/70">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        {/* Editorial Footer Header matching reference */}
+        <div className="flex flex-col justify-between gap-6 border-b border-border pb-10 md:flex-row md:items-center">
+          <div className="flex items-center gap-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 font-mono text-lg font-black text-white shadow-glow">
+              {SITE_CONFIG.initials}
+            </span>
+            <div>
+              <p className="text-base font-bold text-foreground">{SITE_CONFIG.name}</p>
+              <p className="inline-flex items-center gap-1.5 text-xs text-muted">
+                <MapPin className="h-3.5 w-3.5 text-primary" />
+                {SITE_CONFIG.location}
+              </p>
+            </div>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">Navigation</p>
-            <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
-              <li>
-                <Link href="/#about" className="text-muted hover:text-primary transition">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/#skills" className="text-muted hover:text-primary transition">
-                  Skills
-                </Link>
-              </li>
-              <li>
-                <Link href="/projects" className="text-muted hover:text-primary transition">
-                  Case Studies
-                </Link>
-              </li>
-              <li>
-                <Link href="/#experience" className="text-muted hover:text-primary transition">
-                  Experience
-                </Link>
-              </li>
-              <li>
-                <Link href="/#certifications" className="text-muted hover:text-primary transition">
-                  Certifications
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin" className="text-muted hover:text-primary transition">
-                  Admin Console
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-              Connect & Status
+          <div className="max-w-md md:text-right">
+            <p className="text-xl font-bold leading-snug text-foreground sm:text-2xl">
+              Is there a fascinating <span className="italic text-cyan-400">project</span> brewing
+              in your mind?
             </p>
-            <div className="mt-3 flex items-center gap-3">
-              <a
-                href={SITE_CONFIG.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface-elevated text-muted transition hover:border-primary hover:text-primary"
-              >
-                <GitHubIcon className="h-4 w-4" />
-              </a>
-              <a
-                href={SITE_CONFIG.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface-elevated text-muted transition hover:border-primary hover:text-primary"
-              >
-                <LinkedInIcon className="h-4 w-4" />
-              </a>
+            <div className="mt-3 flex flex-wrap items-center gap-3 md:justify-end">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                aria-label="Email"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface-elevated text-muted transition hover:border-primary hover:text-primary"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-4 py-1.5 font-mono text-xs text-foreground transition hover:border-primary hover:text-primary"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-3.5 w-3.5 text-primary" />
+                {SITE_CONFIG.email}
               </a>
-            </div>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-500">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              CI/CD Ready · Telemetry Enabled
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-500">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                CI/CD Ready
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row">
+        {/* Bottom links & socials */}
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <nav className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-muted">
+            <Link href="/projects" className="hover:text-primary transition">
+              Projects
+            </Link>
+            <Link href="/#about" className="hover:text-primary transition">
+              About Me
+            </Link>
+            <Link href="/#skills" className="hover:text-primary transition">
+              Skills
+            </Link>
+            <Link href="/#contact" className="hover:text-primary transition">
+              Contact
+            </Link>
+            <Link href="/admin" className="hover:text-primary transition">
+              Admin Console
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <a
+              href={SITE_CONFIG.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface-elevated text-muted transition hover:border-primary hover:text-primary"
+            >
+              <GitHubIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={SITE_CONFIG.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface-elevated text-muted transition hover:border-primary hover:text-primary"
+            >
+              <LinkedInIcon className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-border/70 pt-6 text-xs text-muted sm:flex-row">
           <p>© {year} {SITE_CONFIG.name}. All rights reserved.</p>
-          <p className="font-mono">Built with Next.js 14 · TypeScript · Supabase</p>
+          <p className="font-mono">Next.js 14 · TypeScript · Supabase · GitHub Actions</p>
         </div>
       </div>
     </footer>
