@@ -42,21 +42,21 @@ export function Hero() {
   const typedText = useTypedRole(SITE_CONFIG.typedRoles);
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-grid-pattern">
+    <section className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden border-b border-border bg-grid-pattern">
       {/* Ambient dark-mode glow behind portrait */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-12 h-[420px] w-[620px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-blue-600/25 via-cyan-500/20 to-indigo-500/10 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-16 h-[460px] w-[660px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-blue-600/25 via-cyan-500/20 to-indigo-500/10 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-0 pt-10 sm:px-6 sm:pt-16">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-between px-4 pb-0 pt-8 sm:px-6 sm:pt-12">
         {/* Top centered live telemetry pill */}
-        <div className="mb-8 flex justify-center">
+        <div className="flex justify-center">
           <VisitCounter page="/" />
         </div>
 
-        {/* 3-Column Editorial Hero matching reference layout */}
-        <div className="grid items-end gap-8 lg:grid-cols-12">
+        {/* 3-Column Editorial Hero anchored cleanly to fill the initial viewport */}
+        <div className="mt-8 grid items-end gap-8 lg:mt-auto lg:grid-cols-12">
           {/* Left: Bold Display Name + Intro + CTA */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
@@ -147,12 +147,23 @@ export function Hero() {
             </div>
 
             <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-border bg-surface-elevated/80 px-3.5 py-2 font-mono text-[11px] text-muted backdrop-blur-sm lg:justify-end">
-              <span>Prometheus · Grafana</span>
-              <span className="text-border">|</span>
-              <span>FastAPI · Next.js · Docker</span>
+              <span className="whitespace-nowrap">Prometheus · Grafana</span>
+              <span className="text-border" aria-hidden="true">·</span>
+              <span className="whitespace-nowrap">FastAPI · Next.js · Docker</span>
             </div>
           </motion.div>
         </div>
+      </div>
+
+      {/* Subtle bottom scroll indicator */}
+      <div className="relative z-10 flex justify-center border-t border-border/40 bg-background/60 py-2.5 backdrop-blur-sm">
+        <Link
+          href="#about"
+          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition hover:text-primary"
+        >
+          <span>Scroll to explore</span>
+          <span aria-hidden="true" className="animate-bounce text-primary">↓</span>
+        </Link>
       </div>
     </section>
   );
